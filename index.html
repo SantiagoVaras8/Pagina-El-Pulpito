@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El Pulpito · Pescadería</title>
+  <meta name="description" content="El Pulpito, pescadería con casi 20 años llevando el mar a tu mesa. Pescados y mariscos frescos, precios y recetas." />
+  <link rel="icon" href="assets/logo-pulpito.png?v=3" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kavoon&family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=20" />
+</head>
+<body>
+  <!-- Vida marina distribuida a lo largo de la página (peces, rocas, medusas) -->
+  <div class="sealife" aria-hidden="true"></div>
+  <div class="bubbles" aria-hidden="true"></div>
+
+  <!-- Medidor de profundidad -->
+  <div class="depth" aria-hidden="true">
+    <span class="depth__label">Profundidad</span>
+    <div class="depth__track"><span class="depth__marker"></span></div>
+    <span class="depth__value">0 m</span>
+  </div>
+
+  <!-- ===== Encabezado ===== -->
+  <header class="topbar">
+    <a href="#inicio" class="brand">
+      <img src="assets/logo-pulpito.png?v=3" alt="" class="brand__logo" />
+      <span class="brand__name">El Pulpito</span>
+    </a>
+    <nav class="nav">
+      <a href="#productos">Productos</a>
+      <a href="#locales">Locales</a>
+      <a href="#historia">Nosotros</a>
+    </nav>
+  </header>
+
+  <!-- ===== Portada: cielo, sol, barco y superficie del mar ===== -->
+  <section class="hero" id="inicio">
+    <!-- Fotos del local de fondo (pasan solas, con fundido) -->
+    <div class="hero__photos" aria-hidden="true">
+      <div class="hero__photo is-active" style="--img:url('../assets/fotos/local-vidriera.jpg');--img-m:url('../assets/fotos/local-vidriera-m.jpg?v=13');--pos:45% 42%;--pos-m:47% 100%"></div>
+      <div class="hero__photo" style="--img:url('../assets/fotos/local-salon.jpg');--img-m:url('../assets/fotos/local-salon-m.jpg?v=13');--pos:30% 50%;--pos-m:30% 60%"></div>
+    </div>
+    <div class="hero__veil" aria-hidden="true"></div>
+    <div class="hero__dots" role="group" aria-label="Fotos del local"></div>
+
+    <div class="sky" aria-hidden="true">
+      <svg class="birds" viewBox="0 0 120 50">
+        <path class="bird" d="M0 20 Q 10 10 20 20 Q 30 10 40 20"/>
+        <path class="bird bird--2" d="M60 8 Q 68 0 76 8 Q 84 0 92 8"/>
+        <path class="bird bird--3" d="M80 36 Q 87 29 94 36 Q 101 29 108 36"/>
+      </svg>
+    </div>
+
+    <div class="hero__content">
+      <img src="assets/logo-pulpito.png?v=3" alt="Logo de El Pulpito" class="hero__logo" />
+      <p class="hero__eyebrow">Pescadería</p>
+      <h1 class="hero__title" aria-label="El Pulpito"><span aria-hidden="true"><span class="l">E</span><span class="l">l</span><span class="l l--sp"> </span><span class="l">P</span><span class="l">u</span><span class="l">l</span><span class="l">p</span><span class="l">i</span><span class="l">t</span><span class="l">o</span></span></h1>
+      <p class="hero__tagline">“Donde la calidad no se negocia”</p>
+      <p class="hero__sub">Casi 20 años llevando lo mejor del mar a tu mesa, con la frescura de siempre.</p>
+      <div class="hero__actions">
+        <a href="#productos" class="btn btn--primary">Ver productos</a>
+        <a href="#locales" class="btn btn--ghost">Dónde encontrarnos</a>
+      </div>
+    </div>
+
+    <div class="anniversary" aria-label="Casi 20 años">
+      <span class="anniversary__num">20</span>
+      <span class="anniversary__txt">años<br/>de mar</span>
+    </div>
+
+    <!-- Superficie del mar: olas en capas con el barco entre ellas -->
+    <div class="surface" aria-hidden="true">
+      <div class="waves waves--back"><svg viewBox="0 0 2880 120" preserveAspectRatio="none"><path d="M0 60 Q 180 20 360 60 T 720 60 T 1080 60 T 1440 60 T 1800 60 T 2160 60 T 2520 60 T 2880 60 V120 H0 Z"/></svg></div>
+      <div class="waves waves--mid"><svg viewBox="0 0 2880 120" preserveAspectRatio="none"><path d="M0 60 Q 180 20 360 60 T 720 60 T 1080 60 T 1440 60 T 1800 60 T 2160 60 T 2520 60 T 2880 60 V120 H0 Z"/></svg></div>
+      <div class="boat">
+        <svg viewBox="0 0 280 190">
+          <!-- Mástil y bandera -->
+          <rect x="86" y="14" width="6" height="104" rx="3" fill="#5a3b2a"/>
+          <path class="boat__flag" d="M92 18 L 132 28 L 92 40 Z" fill="#ff7a59"/>
+          <!-- Caña de pescar con línea al agua -->
+          <path d="M226 104 L 266 40" stroke="#5a3b2a" stroke-width="4" stroke-linecap="round"/>
+          <path d="M266 40 Q 272 120 270 190" stroke="#ffffff" stroke-opacity=".8" stroke-width="1.5" fill="none"/>
+          <!-- Cabina -->
+          <rect x="120" y="62" width="88" height="56" rx="6" fill="#ffffff"/>
+          <rect x="114" y="54" width="100" height="12" rx="5" fill="#0b3954"/>
+          <circle cx="142" cy="88" r="9" fill="#7fdbda" stroke="#0b3954" stroke-width="3"/>
+          <circle cx="174" cy="88" r="9" fill="#7fdbda" stroke="#0b3954" stroke-width="3"/>
+          <rect x="196" y="76" width="8" height="42" fill="#e8eef0"/>
+          <!-- Casco -->
+          <path d="M14 116 L 268 116 L 240 168 Q 140 178 46 168 Z" fill="#0b3954"/>
+          <path d="M14 116 L 268 116 L 262 128 L 20 128 Z" fill="#ff7a59"/>
+          <text x="162" y="154" text-anchor="middle" textLength="128" lengthAdjust="spacingAndGlyphs" font-family="Kavoon, Fraunces, serif" font-weight="400" font-size="19" fill="#ffffff">El Pulpito</text>
+          <!-- Salvavidas -->
+          <circle cx="44" cy="144" r="10" fill="none" stroke="#ffffff" stroke-width="5"/>
+          <circle cx="44" cy="144" r="10" fill="none" stroke="#ff7a59" stroke-width="5" stroke-dasharray="7.85 7.85"/>
+        </svg>
+      </div>
+      <div class="waves waves--front"><svg viewBox="0 0 2880 120" preserveAspectRatio="none"><path d="M0 60 Q 180 20 360 60 T 720 60 T 1080 60 T 1440 60 T 1800 60 T 2160 60 T 2520 60 T 2880 60 V120 H0 Z"/></svg></div>
+    </div>
+  </section>
+
+  <!-- Rayos de luz que entran desde la superficie -->
+  <div class="underwater-light" aria-hidden="true"><span></span></div>
+
+  <!-- ===== Productos ===== -->
+  <section class="section products" id="productos">
+    <div class="section__head">
+      <p class="section__eyebrow">Del mar y del río a tu mesa</p>
+      <h2 class="section__title">Nuestros productos</h2>
+      <p class="section__lead">Pasá el mouse por un producto o tocalo para descubrir una receta fácil para cocinarlo.</p>
+    </div>
+
+    <div class="filters" role="tablist" aria-label="Categorías"></div>
+
+    <div class="board">
+      <ul class="board__list" id="product-list"></ul>
+
+      <!-- Vista previa al pasar el mouse (escritorio) -->
+      <aside class="preview" id="preview" aria-live="polite">
+        <div class="preview__empty">
+          <img src="assets/logo-pulpito.png?v=3" alt="" />
+          <p>Pasá el mouse por un producto<br/>para ver su foto y una idea de receta.</p>
+        </div>
+      </aside>
+    </div>
+    <p class="board__note">Consultá precios y disponibilidad del día en nuestros locales o al 📞 <a href="tel:+543533431199">03533 43-1199</a>.</p>
+  </section>
+
+  <!-- ===== Historia / Frase ===== -->
+  <section class="section story" id="historia">
+    <div class="story__inner">
+      <p class="section__eyebrow">Nuestra historia</p>
+      <blockquote class="story__quote">
+        “El pescado fresco no se explica, se huele, se ve y se disfruta.”
+      </blockquote>
+      <p class="story__text">
+        Lo que empezó como un pequeño puesto familiar hace casi 20 años, hoy es El Pulpito: una pescadería
+        que elige lo mejor para tu mesa.
+        Te asesoramos en el corte, la cantidad y la forma de cocinarlo.
+      </p>
+      <div class="promise">
+        <h3 class="promise__title">Nuestro compromiso con vos</h3>
+        <p class="promise__text">
+          Detrás del mostrador hay una sola idea: que cada cliente se lleve a su casa lo mejor del mar,
+          elegido con el mismo cuidado que si fuera para nuestra propia mesa.
+        </p>
+        <ul class="promise__grid">
+          <li><span>🤝</span><strong>Atención de familia</strong><p>Te escuchamos, conocemos tus gustos y te tratamos como a alguien de la casa.</p></li>
+          <li><span>🧊</span><strong>Frescura hasta tu cocina</strong><p>Lo envolvemos con cuidado para que llegue a tu casa igual que salió del mostrador.</p></li>
+          <li><span>👨‍🍳</span><strong>Consejo de pescadero</strong><p>Te decimos qué llevar, cuánto y cómo cocinarlo para que te salga perfecto. Nuestra recomendación: el pescado fresco se disfruta mejor consumido el mismo día, sin congelarlo.</p></li>
+        </ul>
+      </div>
+      <ul class="story__stats">
+        <li><strong>20</strong><span>años de oficio</span></li>
+        <li><strong>2</strong><span>locales</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== Opiniones ===== -->
+  <section class="section reviews" id="opiniones">
+    <div class="section__head">
+      <p class="section__eyebrow">Lo que dicen nuestros clientes</p>
+      <h2 class="section__title">Opiniones</h2>
+    </div>
+    <div class="reviews__grid" id="reviews"></div>
+    <div class="reviews__actions">
+      <a class="btn btn--light" href="https://www.google.com/maps/place/Pescaderia+El+Pulpito/@-31.8716348,-62.7115339,17z/data=!4m6!3m5!1s0x95cb646a323615b3:0x1c6b72280deffe5f!8m2!3d-31.8716348!4d-62.7115339!16s%2Fg%2F11ddwsm_2w" target="_blank" rel="noopener">Ver todas las reseñas en Google</a>
+    </div>
+  </section>
+
+  <!-- ===== Locales ===== -->
+  <section class="section locations" id="locales">
+    <div class="section__head">
+      <p class="section__eyebrow">Vení a visitarnos</p>
+      <h2 class="section__title">Nuestros locales</h2>
+    </div>
+    <div class="locations__grid" id="locations"></div>
+  </section>
+
+  <!-- ===== Pie ===== -->
+  <!-- ===== Lecho marino ===== -->
+  <div class="seabed" aria-hidden="true">
+    <svg viewBox="0 0 1440 340" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="sand" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#f6d79a"/><stop offset="1" stop-color="#e9c27f"/>
+        </linearGradient>
+      </defs>
+      <!-- Formaciones de roca en el fondo -->
+      <path d="M0 340 L0 150 C 30 120, 60 140, 80 110 C 110 70, 150 100, 170 150 C 190 190, 230 200, 250 340 Z" fill="#1d6fa0" opacity=".55"/>
+      <path d="M1440 340 L1440 120 C 1410 90, 1380 120, 1360 100 C 1330 70, 1290 110, 1280 160 C 1265 210, 1220 220, 1200 340 Z" fill="#1d6fa0" opacity=".55"/>
+      <path d="M520 340 C 540 250, 600 240, 630 200 C 660 165, 700 190, 720 240 C 740 280, 790 270, 800 340 Z" fill="#2a86b5" opacity=".45"/>
+      <!-- Algas -->
+      <g fill="none" stroke-linecap="round">
+        <path class="sway" d="M120 300 C 100 240, 140 200, 115 140 C 100 100, 125 70, 120 40" stroke="#2e9e6a" stroke-width="9"/>
+        <path class="sway sway--slow" d="M150 300 C 165 250, 130 210, 155 160 C 170 130, 150 110, 158 90" stroke="#3fbf7f" stroke-width="7"/>
+        <path class="sway" d="M1300 300 C 1280 240, 1320 190, 1295 130 C 1282 95, 1305 75, 1300 55" stroke="#2e9e6a" stroke-width="9"/>
+        <path class="sway sway--slow" d="M1335 300 C 1350 255, 1320 215, 1340 170 C 1352 145, 1338 125, 1344 110" stroke="#3fbf7f" stroke-width="7"/>
+        <path class="sway sway--slow" d="M760 300 C 750 260, 775 235, 762 200" stroke="#3fbf7f" stroke-width="7"/>
+        <path class="sway" d="M985 300 C 975 250, 1005 220, 990 170 C 982 140, 1000 120, 995 100" stroke="#2e9e6a" stroke-width="8"/>
+      </g>
+      <!-- Arena -->
+      <path d="M0 270 C 180 240, 360 290, 560 266 C 760 242, 940 290, 1140 262 C 1290 242, 1380 266, 1440 256 L1440 340 L0 340 Z" fill="url(#sand)"/>
+      <path d="M0 300 C 240 286, 420 310, 700 298 C 960 288, 1200 312, 1440 296 L1440 340 L0 340 Z" fill="#e9c27f"/>
+      <!-- Rocas sobre la arena -->
+      <ellipse cx="300" cy="276" rx="80" ry="30" fill="#2f6f8f"/>
+      <ellipse cx="350" cy="284" rx="50" ry="20" fill="#3d84a6"/>
+      <ellipse cx="1090" cy="276" rx="64" ry="24" fill="#2f6f8f"/>
+      <!-- Corales -->
+      <path d="M520 276 q-6 -40 -26 -58 q16 8 22 30 q2 -36 -10 -60 q18 18 18 56 q8 -22 26 -30 q-18 22 -16 62 z" fill="#ff7a8a"/>
+      <path d="M1180 270 q-4 -30 -20 -44 q14 6 18 22 q4 -26 -4 -44 q14 14 12 42 q8 -16 20 -22 q-14 18 -12 46 z" fill="#ff9f68"/>
+      <g fill="#c77dff"><circle cx="880" cy="272" r="14"/><circle cx="900" cy="264" r="10"/><circle cx="866" cy="262" r="8"/></g>
+      <!-- Estrella de mar, caracoles y piedritas -->
+      <path d="M640 292 l6 -14 l6 14 l14 2 l-11 9 l4 14 l-13 -8 l-13 8 l4 -14 l-11 -9 z" fill="#ff8c42"/>
+      <path d="M980 304 q12 -22 26 0 z" fill="#fff3e0"/>
+      <path d="M210 310 q10 -18 22 0 z" fill="#fff3e0"/>
+      <g fill="#a3b1bc"><ellipse cx="440" cy="312" rx="7" ry="4"/><ellipse cx="460" cy="318" rx="4" ry="3"/><ellipse cx="820" cy="316" rx="6" ry="3.5"/><ellipse cx="1240" cy="310" rx="7" ry="4"/></g>
+    </svg>
+    <!-- El pulpito descansando en su roca -->
+    <img src="assets/logo-pulpito.png?v=3" alt="" class="seabed__pulpo" />
+  </div>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="brand brand--footer">
+        <img src="assets/logo-pulpito.png?v=3" alt="" class="brand__logo" />
+        <span class="brand__name">El Pulpito</span>
+      </div>
+      <p>Donde la calidad no se negocia · Casi 20 años de mar</p>
+      <p class="footer__contact">Las Varillas, Córdoba · 📞 <a href="tel:+543533431199">03533 43-1199</a></p>
+      <p class="footer__credits"><a href="creditos.html">Créditos de las fotos de productos</a></p>
+      <p class="footer__small">© <span id="year"></span> El Pulpito Pescadería</p>
+    </div>
+  </footer>
+
+  <!-- ===== Modal de receta ===== -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <article class="modal__card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal__close" data-close aria-label="Cerrar">×</button>
+      <div class="modal__body" id="modal-body"></div>
+    </article>
+  </div>
+
+  <script src="js/data.js?v=26"></script>
+  <script src="js/app.js?v=19"></script>
+  <script src="js/ocean.js?v=12"></script>
+</body>
+</html>
