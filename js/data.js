@@ -11,11 +11,19 @@
      emoji       → ilustración provisoria mientras no haya foto
      imagen      → ruta a la foto (ej: "assets/productos/merluza.jpg").
                    Si se deja vacío, se muestra el emoji.
+                   Al cambiar una foto, actualizar las miniaturas:
+                   python -I .claude/herramientas/miniaturas.py
      coccion     → formas de cocinarlo (etiquetas)
      receta      → una de las RECETAS de abajo (varias se comparten)
      precio      → OPCIONAL. Si se agrega (número, ej: 8900) y una
                    "unidad" ("kg", "paquete"...), se muestra en la lista.
    ========================================================= */
+
+/* WhatsApp del local, solo números y con código de país.
+   Fijo con WhatsApp: 54 + característica + número   (543533431199)
+   Celular:           549 + característica + número  (5493533431199)
+   Si se deja vacío, los botones de WhatsApp no se muestran. */
+const WHATSAPP = "543533431199";
 
 const CATEGORIAS = ["Pescados de mar", "Pescados de río", "Mariscos", "Empanados"];
 
@@ -240,19 +248,20 @@ const RECETAS = {
 const PRODUCTOS = [
   // ------------------- PESCADOS DE MAR -------------------
   { nombre: "Filet de merluza", imagen: "assets/productos/merluza.jpg?v=5", categoria: "Pescados de mar", emoji: "🐟", descripcion: "Carne blanca, suave y sin espinas. El clásico de todas las mesas.", coccion: ["A la romana", "Al horno", "A la plancha"], receta: RECETAS.romana },
-  { nombre: "Filet de atún", imagen: "assets/productos/atun-filet.jpg?v=5", categoria: "Pescados de mar", emoji: "🐟", descripcion: "Carne roja, firme y sabrosa, ideal para la plancha.", coccion: ["Sellado", "Plancha"], receta: RECETAS.atun },
+  { nombre: "Filet de gatuzo", imagen: "assets/productos/gatuzo-filet.jpg?v=15", categoria: "Pescados de mar", emoji: "🦈", descripcion: "Carne blanca, firme y sin espinas, ideal a la romana o a la plancha.", coccion: ["Romana", "Plancha", "Horno"], receta: RECETAS.romana },
   { nombre: "Filet de gallo", imagen: "assets/productos/gallo.jpg?v=5", categoria: "Pescados de mar", emoji: "🐠", descripcion: "Pescado plano de carne fina y delicada.", coccion: ["A la manteca", "Al horno"], receta: RECETAS.manteca },
   { nombre: "Filet de pejerrey", imagen: "assets/productos/pejerrey.jpg?v=5", categoria: "Pescados de mar", emoji: "🐟", descripcion: "Sabor suave y bien nuestro. Un clásico para freír.", coccion: ["A la romana", "Frito", "Escabeche"], receta: RECETAS.romana },
   { nombre: "Lomo de atún", imagen: "assets/productos/atun-lomo.jpg", credito: "Ratki · CC BY-SA 4.0 · Wikimedia Commons", categoria: "Pescados de mar", emoji: "🍣", descripcion: "El corte más tierno del atún, para sellar o comer crudo.", coccion: ["Sellado", "Tataki", "Crudo"], receta: RECETAS.atun },
   { nombre: "Pollo de mar", imagen: "assets/productos/pollo-de-mar.jpg?v=5", categoria: "Pescados de mar", emoji: "🐟", descripcion: "Carne blanca y firme que no se desarma al cocinarla.", coccion: ["Al horno", "Parrilla", "Cazuela"], receta: RECETAS.horno },
   { nombre: "Salmón blanco", imagen: "assets/productos/salmon-blanco.jpg", credito: "Fernando Mistrorigo de Almeida · CC BY 3.0 · Wikimedia Commons", categoria: "Pescados de mar", emoji: "🐟", descripcion: "Carne blanca, jugosa y de sabor suave.", coccion: ["Plancha", "Horno"], receta: RECETAS.salmon },
-  { nombre: "Salmón rosado", imagen: "assets/productos/salmon-rosado.jpg?v=5", categoria: "Pescados de mar", emoji: "🍣", descripcion: "Graso, sabroso y lleno de omega 3. Ideal a la plancha o crudo.", coccion: ["Plancha", "Horno", "Sushi"], receta: RECETAS.salmon },
+  { nombre: "Salmón rosado", imagen: "assets/productos/salmon-rosado.jpg?v=16", categoria: "Pescados de mar", emoji: "🍣", descripcion: "Graso, sabroso y lleno de omega 3. Ideal a la plancha o crudo.", coccion: ["Plancha", "Horno", "Sushi"], receta: RECETAS.salmon },
   { nombre: "Cornalitos", imagen: "assets/productos/cornalitos.jpg?v=6", categoria: "Pescados de mar", emoji: "🐟", descripcion: "Pescaditos pequeños, perfectos para una picada crocante.", coccion: ["Fritos"], receta: RECETAS.cornalitos },
   { nombre: "Cachetes de abadejo", imagen: "assets/productos/abadejo.jpg?v=5", categoria: "Pescados de mar", emoji: "🐟", descripcion: "Bocados tiernos y sin espinas, muy buscados.", coccion: ["Al ajillo", "Salteado"], receta: RECETAS.ajilloCachetes },
   { nombre: "Trucha", imagen: "assets/productos/trucha.jpg?v=5", categoria: "Pescados de mar", emoji: "🐟", descripcion: "Carne rosada y delicada, de sabor suave.", coccion: ["Papillote", "Plancha", "Horno"], receta: RECETAS.papillote },
+  { nombre: "Filet de truchón", imagen: "assets/productos/truchon-filet.jpg?v=16", categoria: "Pescados de mar", emoji: "🐟", descripcion: "Trucha grande de carne rosada y firme, parecida al salmón.", coccion: ["Plancha", "Horno"], receta: RECETAS.salmon },
   { nombre: "Corvina", imagen: "assets/productos/corvina.jpg?v=6", categoria: "Pescados de mar", emoji: "🐟", descripcion: "Carne blanca y firme, muy versátil en la cocina.", coccion: ["Al horno", "Parrilla"], receta: RECETAS.horno },
-  { nombre: "Congrio", imagen: "assets/productos/congrio.jpg?v=6", categoria: "Pescados de mar", emoji: "🐟", descripcion: "Carne firme y sabrosa, ideal para guisos y cazuelas.", coccion: ["Cazuela", "Horno"], receta: RECETAS.cazuela },
-  { nombre: "Lenguado", imagen: "assets/productos/lenguado.jpg?v=6", categoria: "Pescados de mar", emoji: "🐠", descripcion: "Delicado y de textura fina. Un pescado para lucirse.", coccion: ["A la manteca", "Al horno"], receta: RECETAS.manteca },
+  { nombre: "Filet de congrio", imagen: "assets/productos/congrio.jpg?v=17", categoria: "Pescados de mar", emoji: "🐟", descripcion: "Carne firme y sabrosa, ideal para guisos y cazuelas.", coccion: ["Cazuela", "Horno"], receta: RECETAS.cazuela },
+  { nombre: "Lenguado", categoria: "Pescados de mar", emoji: "🐠", descripcion: "Delicado y de textura fina. Un pescado para lucirse.", coccion: ["A la manteca", "Al horno"], receta: RECETAS.manteca },
 
   // ------------------- PESCADOS DE RÍO -------------------
   { nombre: "Boga", imagen: "assets/productos/boga.jpg?v=7", categoria: "Pescados de río", emoji: "🐟", descripcion: "Un clásico del río, sabrosa y jugosa a la parrilla.", coccion: ["Parrilla"], receta: RECETAS.parrilla },
@@ -278,25 +287,22 @@ const PRODUCTOS = [
   { nombre: "Cholga 1/2 valva", imagen: "assets/productos/cholga.jpg", credito: "Rodrigo Fernández · CC BY-SA 4.0 · Wikimedia Commons", categoria: "Mariscos", emoji: "🦪", descripcion: "Grande y carnosa, en su media valva.", coccion: ["Gratinada", "Provenzal"], receta: RECETAS.gratinado },
   { nombre: "Pulpo", imagen: "assets/productos/pulpo.jpg?v=10", categoria: "Mariscos", emoji: "🐙", descripcion: "El que nos da el nombre. Tierno si se cocina con paciencia.", coccion: ["A la gallega", "Parrilla", "Ensalada"], receta: RECETAS.pulpo },
   { nombre: "Rabas", imagen: "assets/productos/rabas.jpg?v=11", categoria: "Mariscos", emoji: "🦑", descripcion: "Aros de calamar listos para freír.", coccion: ["Fritas", "Romana"], receta: RECETAS.rabas },
-  { nombre: "Kani-kama", imagen: "assets/productos/kanikama.jpg?v=11", categoria: "Mariscos", emoji: "🦀", descripcion: "Barritas sabor cangrejo, prácticas para ensaladas y sushi.", coccion: ["Ensalada", "Sushi"], receta: RECETAS.kanikama },
+  { nombre: "Kani-kama", categoria: "Mariscos", emoji: "🦀", descripcion: "Barritas sabor cangrejo, prácticas para ensaladas y sushi.", coccion: ["Ensalada", "Sushi"], receta: RECETAS.kanikama },
   { nombre: "Aleta", imagen: "assets/productos/aleta.jpg?v=12", categoria: "Mariscos", emoji: "🐟", descripcion: "Carne firme y sabrosa, ideal a la manteca.", coccion: ["A la manteca", "Rebozada"], receta: RECETAS.aleta },
 
   // ----------------------- EMPANADOS -----------------------
-  { nombre: "Medallón con espinaca", imagen: "assets/productos/medallon.jpg", credito: "Mx. Granger · CC0 · Wikimedia Commons", categoria: "Empanados", emoji: "🥬", descripcion: "Medallón de pescado con espinaca, rebozado y listo para el horno.", coccion: ["Horno"], receta: RECETAS.empanado },
-  { nombre: "Medallón con tomate y queso", imagen: "assets/productos/medallon.jpg", credito: "Mx. Granger · CC0 · Wikimedia Commons", categoria: "Empanados", emoji: "🧀", descripcion: "Medallón de pescado con tomate y queso.", coccion: ["Horno"], receta: RECETAS.empanado },
-  { nombre: "Medallón natural", imagen: "assets/productos/medallon.jpg", credito: "Mx. Granger · CC0 · Wikimedia Commons", categoria: "Empanados", emoji: "🍘", descripcion: "Medallón de pescado rebozado, sabor clásico.", coccion: ["Horno"], receta: RECETAS.empanado },
-  { nombre: "Medallón primavera", imagen: "assets/productos/medallon.jpg", credito: "Mx. Granger · CC0 · Wikimedia Commons", categoria: "Empanados", emoji: "🥕", descripcion: "Medallón de pescado con vegetales.", coccion: ["Horno"], receta: RECETAS.empanado },
-  { nombre: "Bastón natural", imagen: "assets/productos/baston.jpg", credito: "Superbass · CC BY-SA 3.0 · Wikimedia Commons", categoria: "Empanados", emoji: "🍤", descripcion: "Bastoncitos de pescado rebozados, los preferidos de los chicos.", coccion: ["Horno"], receta: RECETAS.empanado },
-  { nombre: "Bastón de calamar", imagen: "assets/productos/baston-calamar.jpg", credito: "Quercus acuta · CC BY-SA 4.0 · Wikimedia Commons", categoria: "Empanados", emoji: "🦑", descripcion: "Bastones de calamar rebozados y crocantes.", coccion: ["Horno"], receta: RECETAS.empanado },
+  { nombre: "Medallón con espinaca", imagen: "assets/productos/medallon-espinaca.jpg?v=13", categoria: "Empanados", emoji: "🥬", descripcion: "Medallón de pescado con espinaca, rebozado y listo para el horno.", coccion: ["Horno"], receta: RECETAS.empanado },
+  { nombre: "Medallón con tomate y queso", imagen: "assets/productos/medallon.jpg?v=13", categoria: "Empanados", emoji: "🧀", descripcion: "Medallón de pescado con tomate y queso.", coccion: ["Horno"], receta: RECETAS.empanado },
+  { nombre: "Medallón natural", imagen: "assets/productos/medallon.jpg?v=13", categoria: "Empanados", emoji: "🍘", descripcion: "Medallón de pescado rebozado, sabor clásico.", coccion: ["Horno"], receta: RECETAS.empanado },
+  { nombre: "Medallón primavera", imagen: "assets/productos/medallon.jpg?v=13", categoria: "Empanados", emoji: "🥕", descripcion: "Medallón de pescado con vegetales.", coccion: ["Horno"], receta: RECETAS.empanado },
   { nombre: "Milanesas de merluza", imagen: "assets/productos/milanesa-merluza.jpg", credito: "Horacio Cambeiro · CC BY-SA 3.0 · Wikimedia Commons", categoria: "Empanados", emoji: "🐟", descripcion: "Milanesas de merluza listas para cocinar.", coccion: ["Horno"], receta: RECETAS.empanado },
-  { nombre: "Patitas", imagen: "assets/productos/patitas.jpg", credito: "Mx. Granger · CC0 · Wikimedia Commons", categoria: "Empanados", emoji: "🍗", descripcion: "Patitas de pollo rebozadas, ideales para los chicos.", coccion: ["Horno"], receta: RECETAS.empanado },
-  { nombre: "Pechugitas", imagen: "assets/productos/pechugitas.jpg", credito: "Daderot · CC0 · Wikimedia Commons", categoria: "Empanados", emoji: "🍗", descripcion: "Pechugitas de pollo rebozadas y crocantes.", coccion: ["Horno"], receta: RECETAS.empanado },
+  { nombre: "Patitas", categoria: "Empanados", emoji: "🍗", descripcion: "Patitas de pollo rebozadas, ideales para los chicos.", coccion: ["Horno"], receta: RECETAS.empanado },
   { nombre: "Rabas empanadas", imagen: "assets/productos/rabas-empanadas.jpg", credito: "Ceeseven · CC BY-SA 4.0 · Wikimedia Commons", categoria: "Empanados", emoji: "🦑", descripcion: "Rabas rebozadas en paquete de 700 g.", coccion: ["Horno"], receta: RECETAS.empanado },
-  { nombre: "Milanesas de merluza con hierbas", imagen: "assets/productos/milanesa-hierbas.jpg", credito: "Horacio Cambeiro · CC BY-SA 3.0 · Wikimedia Commons", categoria: "Empanados", emoji: "🌿", descripcion: "Milanesas de merluza con un toque de hierbas.", coccion: ["Horno"], receta: RECETAS.empanado },
-  { nombre: "Crocantes de merluza", imagen: "assets/productos/crocantes.jpg", credito: "Jason Lam · CC BY-SA 2.0 · Wikimedia Commons", categoria: "Empanados", emoji: "🍤", descripcion: "Bocaditos crocantes de merluza.", coccion: ["Horno"], receta: RECETAS.empanado },
-  { nombre: "Chicken crocantes", imagen: "assets/productos/chicken.jpg", credito: "James Palinsad · CC BY-SA 2.0 · Wikimedia Commons", categoria: "Empanados", emoji: "🍗", descripcion: "Bocaditos crocantes de pollo.", coccion: ["Horno"], receta: RECETAS.empanado },
+  { nombre: "Milanesas de merluza con hierbas", imagen: "assets/productos/milanesa-hierbas.jpg?v=13", categoria: "Empanados", emoji: "🌿", descripcion: "Milanesas de merluza con un toque de hierbas.", coccion: ["Horno"], receta: RECETAS.empanado },
+  { nombre: "Crocantes de merluza", imagen: "assets/productos/crocantes.jpg?v=13", categoria: "Empanados", emoji: "🍤", descripcion: "Bocaditos crocantes de merluza.", coccion: ["Horno"], receta: RECETAS.empanado },
+  { nombre: "Chicken crocantes", imagen: "assets/productos/chicken.jpg?v=14", categoria: "Empanados", emoji: "🍗", descripcion: "Bocaditos crocantes de pollo.", coccion: ["Horno"], receta: RECETAS.empanado },
   { nombre: "Mini milanesas a la romana", imagen: "assets/productos/mini-milanesas.jpg?v=12", categoria: "Empanados", emoji: "🍘", descripcion: "Mini milanesas de pescado a la romana.", coccion: ["Horno"], receta: RECETAS.empanado },
-  { nombre: "Milanesas de soja", categoria: "Empanados", emoji: "🌱", descripcion: "Opción vegetal, rebozada y lista para el horno.", coccion: ["Horno"], receta: RECETAS.empanado }
+  { nombre: "Milanesas de soja", imagen: "assets/productos/milanesa-soja.jpg?v=19", categoria: "Empanados", emoji: "🌱", descripcion: "Opción vegetal, rebozada y lista para el horno.", coccion: ["Horno"], receta: RECETAS.empanado }
 ];
 
 /* =========================================================

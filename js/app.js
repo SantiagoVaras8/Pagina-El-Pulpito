@@ -14,6 +14,21 @@
   const escapeHtml = (s) =>
     String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
+  /* ---------- WhatsApp ---------- */
+  const waNumero = typeof WHATSAPP === "string" && /^\d{10,15}$/.test(WHATSAPP) ? WHATSAPP : "";
+  const waLink = (texto) => `https://wa.me/${waNumero}?text=${encodeURIComponent(texto)}`;
+  const waIcono = `<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.200 8.200 0 0 1-4.200-1.150l-.3-.18-3 .78.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.500-6.140c-.25-.12-1.460-.72-1.690-.8-.23-.08-.39-.12-.55.12-.17.25-.64.8-.78.97-.14.16-.29.18-.54.06a6.700 6.700 0 0 1-3.350-2.930c-.25-.43.25-.4.72-1.340.08-.16.04-.3-.02-.43-.06-.12-.55-1.330-.76-1.820-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.3-.23.25-.86.85-.86 2.060 0 1.220.88 2.390 1 2.560.13.16 1.740 2.660 4.220 3.730 1.570.68 2.180.74 2.970.62.48-.07 1.460-.6 1.670-1.180.2-.58.2-1.070.14-1.180-.06-.1-.22-.16-.47-.28Z"/></svg>`;
+  if (waNumero) {
+    const flotante = document.createElement("a");
+    flotante.className = "wa-float";
+    flotante.href = waLink("Hola, quería hacer una consulta.");
+    flotante.target = "_blank";
+    flotante.rel = "noopener noreferrer";
+    flotante.setAttribute("aria-label", "Escribinos por WhatsApp");
+    flotante.innerHTML = waIcono;
+    document.body.appendChild(flotante);
+  }
+
   /* ---------- Burbujas decorativas ---------- */
   const bubbles = document.querySelector(".bubbles");
   for (let i = 0; i < 22; i++) {
@@ -59,7 +74,7 @@
         li.className = "item";
         li.tabIndex = 0;
         li.innerHTML = `
-          <span class="item__icon">${p.emoji || "🐟"}</span>
+          <span class="item__icon">${miniHtml(p)}</span>
           <span class="item__info">
             <div class="item__name">${escapeHtml(p.nombre)}${p.destacado ? '<span class="item__badge">Del día</span>' : ""}</div>
             <div class="item__desc">${escapeHtml(p.descripcion || "")}</div>
@@ -67,6 +82,9 @@
           ${p.precio
             ? `<span class="item__dots"></span><span class="item__price">${precio(p.precio)} <span class="item__unit">/${escapeHtml(p.unidad || "")}</span></span>`
             : `<span class="item__cta" aria-hidden="true">Receta →</span>`}`;
+
+        const mini = li.querySelector(".item__thumb");
+        if (mini) mini.addEventListener("error", () => mini.replaceWith(p.emoji || "🐟"), { once: true });
 
         const mostrar = () => {
           if (!canHover.matches) return;
@@ -86,6 +104,13 @@
   }
 
   /* ---------- Bloques reutilizables ---------- */
+  // Miniatura de la lista (assets/productos/mini); si no hay foto, el emoji
+  function miniHtml(p) {
+    if (!p.imagen) return p.emoji || "🐟";
+    const src = p.imagen.replace("assets/productos/", "assets/productos/mini/");
+    return `<img class="item__thumb" src="${escapeHtml(src)}" alt="" width="56" height="56" loading="lazy" decoding="async" />`;
+  }
+
   function mediaHtml(p) {
     const emoji = `<span class="media__emoji" aria-hidden="true">${p.emoji || "🐟"}</span>`;
     // si la foto no carga, queda el emoji (ver activarFotos)
@@ -128,6 +153,7 @@
         <h3 class="detail__name" ${idTitulo ? `id="${idTitulo}"` : ""}>${escapeHtml(p.nombre)}</h3>
         <p class="detail__desc">${escapeHtml(p.descripcion || "")}</p>
         ${chips ? `<div class="chips">${chips}</div>` : ""}
+        ${waNumero ? `<a class="wa-btn" href="${escapeHtml(waLink(`Hola, ¿tienen ${p.nombre} hoy?`))}" target="_blank" rel="noopener noreferrer">${waIcono} Consultar si hay hoy</a>` : ""}
         ${recetaHtml(p.receta)}
         ${compacto ? `<button class="preview__more">${masPasos ? "Ver receta completa →" : "Ampliar →"}</button>` : ""}
       </div>`;
